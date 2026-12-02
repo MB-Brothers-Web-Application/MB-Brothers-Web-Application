@@ -328,7 +328,6 @@ html {
 
 body {
     font-family: var(--fonte-texto);
-    font-color: var(--branco);
     background-color: var(--preto);
     color: var(--branco);
     line-height: 1.6;
@@ -1293,5 +1292,324 @@ footer i {
 @media (max-width: 767px) {
     .rodape-fundo img:nth-child(n+3) {
         display: none;
+    }
+}
+
+#introducao {
+    padding: 60px 20px 40px;
+    text-align: center;
+    background: radial-gradient(circle at top right, var(--vermelho-escuro), var(--preto) 65%);
+    border-bottom: 1px solid var(--grafite-claro);
+}
+
+#introducao h1 {
+    font-family: var(--fonte-titulo);
+    font-size: 34px;
+    font-weight: normal;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--branco);
+    margin-bottom: 20px;
+}
+
+#introducao h1::after {
+    content: "";
+    display: block;
+    width: 85px;
+    height: 3px;
+    background-color: var(--vermelho);
+    margin: 10px auto 0;
+}
+
+#introducao p {
+    max-width: 650px;
+    margin: 0 auto;
+    font-size: 18px;
+    line-height: 1.6;
+    color: var(--branco);
+}
+
+#turmas {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+.modalidade {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--grafite);
+    border: 1px solid var(--grafite-claro);
+    border-left: 5px solid var(--vermelho);
+    border-radius: 10px;
+    padding: 25px 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.modalidade:hover {
+    transform: translateY(-5px);
+}
+
+.modalidade:hover,
+.modalidade:target {
+    border-color: var(--vermelho);
+    box-shadow: 0 10px 25px rgba(225, 6, 0, 0.3);
+}
+
+.modalidade h2 {
+    font-size: 30px;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.modalidade h2::after {
+    margin: 8px 0 0;
+}
+
+.modalidade > p {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--cinza);
+}
+
+.modalidade h3 {
+    font-family: var(--fonte-titulo);
+    font-weight: normal;
+    font-size: 20px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--branco);
+    margin: 20px 0 10px;
+}
+
+.modalidade > div:first-of-type {
+    flex-grow: 1;
+}
+
+.modalidade ul li {
+    position: relative;
+    padding-left: 26px;
+    margin-bottom: 8px;
+    font-size: 16px;
+    color: var(--branco);
+}
+
+.modalidade ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+    color: var(--vermelho);
+}
+
+.modalidade .horarios {
+    width: 100%;
+    max-width: none;
+    margin: 20px 0 0;
+    padding: 15px;
+    gap: 6px;
+    background-color: var(--preto);
+    border: 1px solid var(--grafite-claro);
+    border-radius: 10px;
+}
+
+.modalidade .horarios h3 {
+    margin: 0 0 8px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--vermelho);
+}
+
+.modalidade .horarios p {
+    margin: 0;
+    font-size: 16px;
+    color: var(--branco);
+}
+
+.modalidade img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#tabela-horarios {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+#tabela-horarios h2 {
+    font-size: 30px;
+}
+
+.tabela-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--vermelho);
+    border-radius: 10px;
+}
+
+#tabela-horarios table {
+    width: 100%;
+    min-width: 700px;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+#tabela-horarios th {
+    padding: 12px 10px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    background-color: var(--vermelho);
+    color: var(--branco);
+}
+
+#tabela-horarios td {
+    padding: 10px;
+    font-size: 14px;
+    white-space: nowrap;
+    border: 1px solid var(--grafite-claro);
+}
+
+#tabela-horarios tbody tr:nth-child(odd) {
+    background-color: var(--grafite);
+}
+
+#tabela-horarios tbody tr:nth-child(even) {
+    background-color: var(--grafite-claro);
+}
+
+#tabela-horarios tbody tr:hover {
+    background-color: var(--vermelho-escuro);
+}
+
+#tabela-horarios th:first-child,
+#tabela-horarios td:first-child {
+    position: sticky;
+    left: 0;
+}
+
+#tabela-horarios td:first-child {
+    font-weight: bold;
+    background-color: var(--preto);
+}
+
+.chamada {
+    margin-top: 40px;
+    padding: 60px 20px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--vermelho-escuro), var(--preto));
+    border-top: 3px solid var(--vermelho);
+}
+
+.chamada h2 {
+    font-size: 30px;
+    color: var(--branco);
+}
+
+.chamada p {
+    max-width: 600px;
+    margin: 0 auto 25px;
+    font-size: 18px;
+    color: var(--branco);
+}
+
+.chamada a {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 2px solid var(--vermelho);
+    border-radius: 30px;
+    background-color: var(--vermelho);
+    color: var(--branco);
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.4s ease;
+}
+
+.chamada a:hover {
+    background-color: var(--branco);
+    border-color: var(--branco);
+    color: var(--preto);
+}
+
+nav a:focus-visible,
+.chamada a:focus-visible {
+    outline: 3px solid var(--branco);
+    outline-offset: 3px;
+}
+
+@media (min-width: 768px) {
+    #introducao {
+        padding: 90px 20px 60px;
+    }
+
+    #introducao h1 {
+        font-size: 54px;
+    }
+
+    #introducao p {
+        font-size: 20px;
+    }
+
+    #turmas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+        padding: 60px 20px;
+    }
+
+    .modalidade {
+        padding: 30px 28px;
+    }
+
+    .modalidade:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .modalidade h2 {
+        font-size: 36px;
+    }
+
+    #tabela-horarios {
+        padding: 60px 20px;
+    }
+
+    #tabela-horarios h2,
+    .chamada h2 {
+        font-size: 40px;
+    }
+
+    #tabela-horarios th {
+        padding: 16px 12px;
+        font-size: 16px;
+    }
+
+    #tabela-horarios td {
+        padding: 14px 12px;
+        font-size: 16px;
+    }
+
+    .chamada {
+        padding: 80px 20px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .modalidade,
+    .chamada a {
+        transition: none;
+    }
+
+    .modalidade:hover {
+        transform: none;
     }
 }
