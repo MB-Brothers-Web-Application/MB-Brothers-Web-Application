@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+<title>{% block titulo %}MB Brothers - Login{% endblock %}</title>
+
+{% block barra_navegacao %}
+
+<div id="logo">
+    <a href="#hero">
+        <img src="static/img/Logo-MB-Vetor.svg" alt="Logo da MB Brothers">
+        <span class="mb">MB</span><span class="brothers">Brothers</span>
+    </a>
+</div>
+
+{% endblock %}
+
+{% block conteudo %}
+
+<section id="introducao">
+        <h1>ÁREA DO ADMINISTRADOR</h1>
+        <p>Entre com seu e-mail e senha para acessar o painel.</p>
+    </section>
+
+    <section id="login">
+        <form action="/login" method="post">
+            <div class="campo">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" autocomplete="username" required>
+            </div>
+
+            <div class="campo">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit">ENTRAR</button>
+        </form>
+    </section>
+
+{% endblock %}
+
+{% block rodape %}
+
+<div class="rodape-fundo">
+    <img src="{{ url_for('static', filename='img/rodape1.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape2.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape3.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape4.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape5.jpg.jpg') }}" alt="">
+</div>
+
+<div class="rodape-conteudo">
+    <div class="copyright">
+        <p>&copy; 2026 MB Brothers. Todos os direitos reservados.</p>
+    </div>
+    <div class="links-rodape">
+        <ul>
+            <li id="contato"><a href="https://wa.me/5583982151111" target="_blank"><i class="fa-brands fa-whatsapp"></i>
+                    Contato</a></li>
+            <li><a href="https://www.instagram.com/mbbrothers__/" target="_blank"><i class="fa-brands fa-instagram"></i>
+                    Instagram</a></li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}
