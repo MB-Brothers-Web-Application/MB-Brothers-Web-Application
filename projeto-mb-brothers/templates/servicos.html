@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+
+<title>{% block titulo %}MB Brothers - Serviços{% endblock %}</title>
+
+{% block barra_navegacao %}
+
+<div id="logo">
+    <a href="#hero">
+        <img src="static/img/Logo-MB-Vetor.svg" alt="Logo da MB Brothers">
+        <span class="mb">MB</span><span class="brothers">Brothers</span>
+    </a>
+</div>
+<nav>
+    <a href="#menu" class="menu-toggle abrir" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </a>
+    <a href="#fechar" class="menu-toggle fechar" aria-label="Fechar menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </a>
+    <ul class="items" id="menu">
+        <li><a href="#fisioterapia">Fisioterapia</a></li>
+        <li><a href="#nutricionista">Nutricionista</a></li>
+        <li><a href="#condicionamento">Condicionamento Físico</a></li>
+    </ul>
+</nav>
+
+{% endblock %}
+
+{% block conteudo %}
+
+<section id="introducao">
+    <h1>NOSSOS SERVIÇOS</h1>
+    <p>
+        Cuide do seu corpo dentro e fora do tatame. Na MB Brothers,
+        você conta com acompanhamento para treinar melhor, se
+        recuperar bem e alcançar seus objetivos.
+    </p>
+</section>
+<section id="servicos">
+    <div id="fisioterapia" class="modalidade">
+        <h2>FISIOTERAPIA</h2>
+        <p>Atendimento voltado à prevenção e à recuperação de lesões. A fisioterapia avalia seus movimentos
+            e ajuda você a voltar aos treinos com mais segurança.</p>
+        <div>
+            <h3>Benefícios</h3>
+            <ul>
+                <li>Prevenção de lesões</li>
+                <li>Recuperação muscular e articular</li>
+                <li>Melhora da mobilidade</li>
+            </ul>
+        </div>
+
+        <div class="horarios">
+            <h3>HORÁRIOS</h3>
+            <p>A definir</p>
+        </div>
+    </div>
+    <div id="nutricionista" class="modalidade">
+        <h2>NUTRICIONISTA</h2>
+        <p>Acompanhamento nutricional de acordo com a sua rotina, seu treino e seus objetivos, com orientações
+            para uma alimentação equilibrada.</p>
+        <div>
+            <h3>Benefícios</h3>
+            <ul>
+                <li>Plano alimentar individualizado</li>
+                <li>Mais energia para os treinos</li>
+                <li>Melhora da saúde e da recuperação</li>
+            </ul>
+        </div>
+
+        <div class="horarios">
+            <h3>HORÁRIOS</h3>
+            <p>A definir</p>
+        </div>
+    </div>
+    <div id="condicionamento" class="modalidade">
+        <h2>CONDICIONAMENTO FÍSICO</h2>
+        <p>Treinos para desenvolver força, resistência e agilidade, indicados tanto para atletas quanto para
+            quem está começando a se exercitar.</p>
+        <div>
+            <h3>Benefícios</h3>
+            <ul>
+                <li>Aumento da força e da resistência</li>
+                <li>Fortalecimento do sistema cardiovascular</li>
+                <li>Mais disposição no dia a dia</li>
+            </ul>
+        </div>
+
+        <div class="horarios">
+            <h3>HORÁRIOS</h3>
+            <p>A definir</p>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block rodape %}
+
+<div class="rodape-fundo">
+    <img src="{{ url_for('static', filename='img/rodape1.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape2.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape3.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape4.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape5.jpg.jpg') }}" alt="">
+</div>
+
+<div class="rodape-conteudo">
+    <div class="copyright">
+        <p>&copy; 2026 MB Brothers. Todos os direitos reservados.</p>
+    </div>
+    <div class="links-rodape">
+        <ul>
+            <li><a href="#introducao">Início</a></li>
+            <li id="contato"><a href="https://wa.me/5583982151111" target="_blank"><i class="fa-brands fa-whatsapp"></i>
+                    Contato</a></li>
+            <li><a href="https://www.instagram.com/mbbrothers__/" target="_blank"><i class="fa-brands fa-instagram"></i>
+                    Instagram</a></li>
+        </ul>
+    </div>
+</div>
+
+{% endblock %}
