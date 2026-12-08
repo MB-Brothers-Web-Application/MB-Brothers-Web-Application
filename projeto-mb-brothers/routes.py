@@ -8,3 +8,7 @@ def home():
 @app.route("/turmas")
 def turmas():
     return render_template("turmas.html")
+
+@app.route("/servicos")
+def servicos():
+    return render_template("servicos.html")

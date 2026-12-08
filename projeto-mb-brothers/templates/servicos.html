@@ -1,12 +1,12 @@
 {% extends "base.html" %}
 
-<title>{% block titulo %}MB Brothers - Serviços{% endblock %}</title>
+{% block titulo %}MB Brothers - Serviços{% endblock %}
 
 {% block barra_navegacao %}
 
 <div id="logo">
-    <a href="#hero">
-        <img src="static/img/Logo-MB-Vetor.svg" alt="Logo da MB Brothers">
+    <a href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='img/Logo-MB-Vetor.svg') }}" alt="Logo da MB Brothers">
         <span class="mb">MB</span><span class="brothers">Brothers</span>
     </a>
 </div>
@@ -40,7 +40,7 @@
         recuperar bem e alcançar seus objetivos.
     </p>
 </section>
-<section id="servicos">
+<section class="servicos-detalhes" aria-label="Serviços da academia">
     <div id="fisioterapia" class="modalidade">
         <h2>FISIOTERAPIA</h2>
         <p>Atendimento voltado à prevenção e à recuperação de lesões. A fisioterapia avalia seus movimentos
