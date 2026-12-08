@@ -1707,3 +1707,41 @@ html:has(.servicos-detalhes) {
         grid-column: auto;
     }
 }
+
+.planos-divulgacao {
+    max-width: 1080px;
+    padding: 30px clamp(16px, 4vw, 36px);
+    margin: 0 auto;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.planos-divulgacao h2 {
+    margin-bottom: 12px;
+}
+
+.planos-divulgacao a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--branco);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-color: var(--vermelho);
+    text-underline-offset: 4px;
+}
+
+.planos-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+
+.planos-lista li {
+    min-width: 0;
+    padding: 18px;
+    background: var(--grafite);
+    border: 1px solid var(--grafite-claro);
+    border-radius: 10px;
+}
