@@ -18,7 +18,7 @@
 {% endblock %}
 
 {% block conteudo %}
-<section class="portal-aluno" aria-labelledby="titulo-aluno">
+<section class="portal-aluno{% block classe_area_aluno %}{% endblock %}" aria-labelledby="titulo-aluno">
     <div class="aluno-cartao">
         <p class="aluno-etiqueta">Área do aluno</p>
         <h1 id="titulo-aluno">{% block titulo_aluno %}{% endblock %}</h1>

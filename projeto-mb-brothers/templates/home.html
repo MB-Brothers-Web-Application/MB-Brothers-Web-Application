@@ -1,36 +1,7 @@
 {% extends "base.html" %}
 
 {% block barra_navegacao %}
-
-<div id="logo">
-    <a href="#hero">
-        <img src="static/img/Logo-MB-Vetor.svg" alt="Logo da MB Brothers">
-        <!--Logo da MB Brothers-->
-        <span class="mb">MB</span><span class="brothers">Brothers</span>
-    </a>
-</div>
-<nav>
-    <a href="#menu" class="menu-toggle abrir" aria-label="Abrir menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </a>
-    <a href="#fechar" class="menu-toggle fechar" aria-label="Fechar menu">
-        <span></span>
-        <span></span>
-        <span></span>
-    </a>
-    <ul class="items" id="menu">
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#modalidades">Modalidades</a></li>
-        <li><a href="#servicos">Serviços</a></li>
-        <li><a href="#horarios">Horários</a></li>
-        <li><a href="#localizacao">Localização</a></li>
-        <li><a href="{{ url_for('login') }}">Área de acesso</a></li>
-    </ul>
-</nav>
-
-
+{% include "partes/navegacao_site.html" %}
 {% endblock %}
 
 {% block conteudo %}
@@ -284,28 +255,5 @@
 {% endblock %}
 
 {% block rodape %}
-<footer>
-    <div class="rodape-fundo">
-        <img src="{{ url_for('static', filename='img/rodape1.jpg.jpg') }}" alt="">
-        <img src="{{ url_for('static', filename='img/rodape2.jpg.jpg') }}" alt="">
-        <img src="{{ url_for('static', filename='img/rodape3.jpg.jpg') }}" alt="">
-        <img src="{{ url_for('static', filename='img/rodape4.jpg.jpg') }}" alt="">
-        <img src="{{ url_for('static', filename='img/rodape5.jpg.jpg') }}" alt="">
-    </div>
-
-    <div class="rodape-conteudo">
-        <div class="copyright">
-            <p>&copy; 2026 MB Brothers. Todos os direitos reservados.</p>
-        </div>
-        <div class="links-rodape">
-            <ul>
-                <li><a href="#hero">Início</a></li>
-                <li><a href="#sobre">Sobre</a></li>
-                <li id="contato"><a href="https://wa.me/5583982151111" target="_blank"><i class="fa-brands fa-whatsapp"></i> Contato</a></li>
-                <li><a href="https://www.instagram.com/mbbrothers__/" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
-            </ul>
-        </div>
-    </div>
-</footer>
-
+{% include "partes/rodape_site.html" %}
 {% endblock %}

@@ -1,0 +1,38 @@
+{% set inicio = '' if request.endpoint == 'home' else url_for('home') %}
+<div id="logo">
+    <a href="{{ inicio }}#hero">
+        <img src="{{ url_for('static', filename='img/Logo-MB-Vetor.svg') }}" alt="Logo da MB Brothers">
+        <!--Logo da MB Brothers-->
+        <span class="mb">MB</span><span class="brothers">Brothers</span>
+    </a>
+</div>
+<nav class="nav-site" aria-label="Navegação principal">
+    <a href="#menu" class="menu-toggle abrir" aria-label="Abrir menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </a>
+    <a href="#fechar" class="menu-toggle fechar" aria-label="Fechar menu">
+        <span></span>
+        <span></span>
+        <span></span>
+    </a>
+    <ul class="items" id="menu">
+        <li><a href="{{ inicio }}#sobre">Sobre</a></li>
+        <li><a href="{{ inicio }}#modalidades">Modalidades</a></li>
+        <li><a href="{{ inicio }}#servicos">Serviços</a></li>
+        <li><a href="{{ inicio }}#horarios">Horários</a></li>
+        <li><a href="{{ inicio }}#localizacao">Localização</a></li>
+        <li>
+            <a class="acesso-nav" href="{{ url_for('login') }}" aria-label="Área de acesso"
+               title="Área de acesso"{% if request.endpoint == 'login' %} aria-current="page"{% endif %}>
+                <svg class="acesso-icone" viewBox="0 0 24 24" width="24" height="24" fill="none"
+                     stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+                    <circle cx="12" cy="7.5" r="3.5"/>
+                    <path d="M4.5 21v-1.5a7.5 7.5 0 0 1 15 0V21"/>
+                </svg>
+                <span class="acesso-texto">Área de acesso</span>
+            </a>
+        </li>
+    </ul>
+</nav>
