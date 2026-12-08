@@ -3,7 +3,7 @@
 {% block titulo %}Solicitar matrícula | MB Brothers{% endblock %}
 {% block titulo_aluno %}Solicitar matrícula{% endblock %}
 {% block links_aluno %}
-<a href="{{ url_for('perfil') }}">Meu cadastro</a>
+<a href="{{ url_for('perfil.meu_cadastro') }}">Meu cadastro</a>
 <form class="aluno-sair" method="post" action="{{ url_for('logout') }}">
     {% if csrf_token is defined %}
     <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

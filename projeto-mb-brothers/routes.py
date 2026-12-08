@@ -1,15 +1,15 @@
-from urllib.parse import urlencode
-
-from flask import abort, flash, redirect, render_template, request, session, url_for
+from flask import flash, redirect, render_template, request, session, url_for
 from app import app
 from admin import admin
-from acesso import autenticar, configurar_acesso, somente_aluno, usuario_atual
+from acesso import autenticar, configurar_acesso, usuario_atual
 from catalogo import DESCRICOES, MODALIDADES, consultar_turmas, ler_csv
-from dados import achar, ler_alunos, salvar_aluno, senha_valida
+from dados import salvar_aluno, senha_valida
+from perfil import perfil_aluno
 
 
 configurar_acesso(app)
 app.register_blueprint(admin)
+app.register_blueprint(perfil_aluno)
 
 
 @app.route("/")
@@ -66,7 +66,7 @@ def login():
         else:
             erro = "E-mail ou senha inválidos."
     if conta:
-        endpoint = "admin.painel" if conta["perfil"] == "admin" else "perfil"
+        endpoint = "admin.painel" if conta["perfil"] == "admin" else "perfil.meu_cadastro"
         return redirect(url_for(endpoint))
     return render_template("login.html", erro=erro, email=request.form.get("email", ""))
 
@@ -102,37 +102,3 @@ def cadastro():
             flash("Cadastro concluído. Entre com seu e-mail e senha.", "sucesso")
             return redirect(url_for("login"))
     return render_template("aluno/cadastro.html", dados=dados, erro=erro)
-
-
-@app.route("/meu-cadastro", methods=["GET", "POST"])
-@somente_aluno
-def perfil():
-    identificador = usuario_atual()["aluno_id"]
-    dados = achar(ler_alunos(), identificador)
-    if not dados:
-        abort(404, "Cadastro não encontrado.")
-    erro = ""
-    if request.method == "POST":
-        for campo in ("telefone", "email"):
-            dados[campo] = request.form.get(campo, "")
-        try:
-            salvar_aluno(dados, identificador)
-        except ValueError as falha:
-            erro = str(falha)
-        except KeyError:
-            abort(404, "Cadastro não encontrado.")
-        except OSError:
-            app.logger.exception("Erro ao atualizar cadastro de aluno")
-            erro = "Não foi possível atualizar o cadastro agora."
-        else:
-            flash("Seus dados foram atualizados.", "sucesso")
-            return redirect(url_for("perfil"))
-    return render_template("aluno/perfil.html", dados=dados, erro=erro)
-
-
-@app.get("/matricula")
-@somente_aluno
-def matricula():
-    mensagem = urlencode({"text": "Olá! Gostaria de informações para solicitar minha matrícula na MB Brothers."})
-    whatsapp_url = f"https://wa.me/5583982151111?{mensagem}"
-    return render_template("aluno/matricula.html", whatsapp_url=whatsapp_url)
