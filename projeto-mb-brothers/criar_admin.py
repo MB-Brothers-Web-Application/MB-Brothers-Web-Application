@@ -2,7 +2,6 @@ from getpass import getpass
 
 from dados import criar_admin
 
-
 def main():
     email = input("E-mail do administrador: ")
     senha = getpass("Senha: ")

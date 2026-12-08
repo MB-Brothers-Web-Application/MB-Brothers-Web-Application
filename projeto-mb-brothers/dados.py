@@ -10,7 +10,6 @@ from uuid import uuid4
 
 from werkzeug.security import generate_password_hash
 
-
 PASTA_PUBLICA = Path(__file__).resolve().parent / "data"
 PASTA_PRIVADA = Path(os.environ.get("MB_DATA_DIR", PASTA_PUBLICA / "privado"))
 TRAVA = RLock()
@@ -21,7 +20,6 @@ USUARIO = ("id", "email", "senha_hash", "perfil", "aluno_id", "ativo")
 TURMA = ("id", "nome", "modalidade", "dias", "horario", "instrutor", "nivel", "ativa")
 ARQUIVOS = {"alunos.csv": ALUNO, "usuarios.csv": USUARIO, "turmas.csv": TURMA}
 
-
 def ler(nome):
     caminho = PASTA_PRIVADA / nome
     if nome == "turmas.csv" and not caminho.exists():
@@ -30,7 +28,6 @@ def ler(nome):
         return []
     with caminho.open(encoding="utf-8-sig", newline="") as arquivo:
         return list(csv.DictReader(arquivo))
-
 
 def gravar(nome, linhas):
     PASTA_PRIVADA.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -47,13 +44,11 @@ def gravar(nome, linhas):
         finally:
             temporario.unlink(missing_ok=True)
 
-
 def iniciar_dados():
     with TRAVA:
         for nome in ARQUIVOS:
             if not (PASTA_PRIVADA / nome).exists():
                 gravar(nome, ler(nome))
-
 
 def chave_local():
     if os.environ.get("MB_SECRET_KEY"):
