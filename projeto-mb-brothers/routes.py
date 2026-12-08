@@ -1,6 +1,11 @@
-from flask import redirect, render_template, request, url_for
+from flask import flash, redirect, render_template, request, session, url_for
 from app import app
+from acesso import autenticar, configurar_acesso, usuario_atual
 from catalogo import DESCRICOES, MODALIDADES, consultar_turmas, ler_csv
+
+
+configurar_acesso(app)
+
 
 @app.route("/")
 def home():
@@ -42,3 +47,27 @@ def planos():
         planos_divulgados, erro_planos = [], True
 
     return render_template("servicos.html", planos=planos_divulgados, erro_planos=erro_planos)
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    conta = usuario_atual()
+    erro = ""
+    if request.method == "POST":
+        conta = autenticar(request.form.get("email", ""), request.form.get("senha", ""))
+        if conta:
+            session.clear()
+            session["usuario_id"] = conta["id"]
+        else:
+            erro = "E-mail ou senha inválidos."
+    if conta:
+        endpoint = "admin.painel" if conta["perfil"] == "admin" else "perfil"
+        return redirect(url_for(endpoint if endpoint in app.view_functions else "home"))
+    return render_template("login.html", erro=erro, email=request.form.get("email", ""))
+
+
+@app.post("/logout")
+def logout():
+    session.clear()
+    flash("Você saiu da sua conta.")
+    return redirect(url_for("login"))

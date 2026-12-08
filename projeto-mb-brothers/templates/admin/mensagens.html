@@ -1,0 +1,6 @@
+{% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+<p class="portal-mensagem{% if categoria in ['erro', 'error', 'danger'] %} portal-mensagem-erro{% endif %}" role="status">{{ mensagem }}</p>
+{% endfor %}
+{% if erro %}
+<p class="portal-mensagem portal-mensagem-erro" role="alert">{{ erro }}</p>
+{% endif %}
