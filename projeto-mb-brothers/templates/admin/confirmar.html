@@ -1,0 +1,13 @@
+{% extends "admin/base.html" %}
+
+{% block painel %}
+<div class="portal-cartao portal-confirmacao">
+    <p>Registro selecionado: <strong>{{ nome }}</strong>.</p>
+    {% if descricao %}<p>{{ descricao }}</p>{% endif %}
+    <form method="post" class="portal-acoes">
+        {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+        <button class="portal-botao portal-botao-perigo" type="submit">{{ acao|default('Confirmar', true) }}</button>
+        <a class="portal-link" href="{{ voltar_url|default('/admin', true) }}">Cancelar</a>
+    </form>
+</div>
+{% endblock %}

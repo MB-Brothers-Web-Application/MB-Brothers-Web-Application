@@ -1,0 +1,17 @@
+{% extends "admin/base.html" %}
+
+{% block painel %}
+<p class="portal-intro">Escolha o que você quer gerenciar.</p>
+<div class="portal-grade">
+    {% for area in links|default([
+        {'titulo': 'Alunos', 'descricao': 'Consulte, cadastre, edite ou exclua alunos.', 'url': '/admin/alunos'},
+        {'titulo': 'Turmas', 'descricao': 'Organize as modalidades, horários e turmas.', 'url': '/admin/turmas'}
+    ], true) %}
+    <a class="portal-cartao portal-atalho" href="{{ area.url }}">
+        <h2>{{ area.titulo }}</h2>
+        <p>{{ area.descricao }}</p>
+        <span class="portal-atalho-acao">Acessar <span aria-hidden="true">→</span></span>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}

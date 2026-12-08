@@ -2,12 +2,14 @@ from urllib.parse import urlencode
 
 from flask import abort, flash, redirect, render_template, request, session, url_for
 from app import app
+from admin import admin
 from acesso import autenticar, configurar_acesso, somente_aluno, usuario_atual
 from catalogo import DESCRICOES, MODALIDADES, consultar_turmas, ler_csv
 from dados import achar, ler_alunos, salvar_aluno, senha_valida
 
 
 configurar_acesso(app)
+app.register_blueprint(admin)
 
 
 @app.route("/")
@@ -65,7 +67,7 @@ def login():
             erro = "E-mail ou senha inválidos."
     if conta:
         endpoint = "admin.painel" if conta["perfil"] == "admin" else "perfil"
-        return redirect(url_for(endpoint if endpoint in app.view_functions else "home"))
+        return redirect(url_for(endpoint))
     return render_template("login.html", erro=erro, email=request.form.get("email", ""))
 
 

@@ -1,0 +1,39 @@
+{% extends "admin/base.html" %}
+
+{% block painel %}
+<form method="post" class="portal-cartao portal-form portal-form-admin">
+    {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+    {% for campo in campos %}
+    {% set valor = valores|default({}) %}
+    {% set atual = valor.get(campo.nome, '') %}
+    {% set tipo = campo.tipo|default('text') %}
+    <div class="portal-campo">
+        {% if tipo == 'checkbox' %}
+        <label class="portal-check" for="{{ campo.nome }}">
+            <input id="{{ campo.nome }}" type="checkbox" name="{{ campo.nome }}" value="{{ campo.valor|default('sim') }}"{% if atual in [true, 'sim', 'on', '1', 'true'] %} checked{% endif %}{% if campo.obrigatorio %} required{% endif %}>
+            {{ campo.rotulo }}
+        </label>
+        {% else %}
+        <label for="{{ campo.nome }}">{{ campo.rotulo }}</label>
+        {% if tipo == 'select' or campo.opcoes %}
+        <select id="{{ campo.nome }}" name="{{ campo.nome }}"{% if campo.obrigatorio %} required{% endif %}>
+            <option value="">Selecione</option>
+            {% for codigo, texto in campo.opcoes.items() %}
+            <option value="{{ codigo }}"{% if codigo|string == atual|string %} selected{% endif %}>{{ texto }}</option>
+            {% endfor %}
+        </select>
+        {% elif tipo == 'textarea' %}
+        <textarea id="{{ campo.nome }}" name="{{ campo.nome }}" rows="3"{% if campo.obrigatorio %} required{% endif %}>{{ atual }}</textarea>
+        {% else %}
+        <input id="{{ campo.nome }}" type="{{ tipo }}" name="{{ campo.nome }}"{% if tipo != 'password' %} value="{{ atual }}"{% else %} autocomplete="new-password"{% endif %}{% if campo.placeholder %} placeholder="{{ campo.placeholder }}"{% endif %}{% if campo.obrigatorio %} required{% endif %}>
+        {% endif %}
+        {% endif %}
+        {% if campo.ajuda %}<p class="portal-nota">{{ campo.ajuda }}</p>{% endif %}
+    </div>
+    {% endfor %}
+    <div class="portal-acoes">
+        <button type="submit" class="portal-botao">Salvar</button>
+        <a class="portal-link" href="{{ voltar_url|default('/admin', true) }}">Cancelar</a>
+    </div>
+</form>
+{% endblock %}

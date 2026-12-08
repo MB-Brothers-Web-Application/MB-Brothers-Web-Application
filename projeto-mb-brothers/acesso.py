@@ -65,4 +65,4 @@ def configurar_acesso(app):
 
     @app.context_processor
     def contexto():
-        return {"csrf_token": csrf_token, "conta_atual": usuario_atual()}
+        return {"csrf_token": csrf_token}
