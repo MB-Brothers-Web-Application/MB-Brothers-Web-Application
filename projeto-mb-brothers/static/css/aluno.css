@@ -1,0 +1,210 @@
+/* Área do aluno: usa a identidade pública e mantém os estilos locais. */
+html:has(.portal-aluno) {
+    scroll-snap-type: none;
+}
+
+.aluno-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 24px;
+    width: min(1100px, 100%);
+    margin: auto;
+    padding: 10px 0;
+}
+
+.aluno-marca, .aluno-cabecalho nav {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.aluno-marca {
+    font: 700 1.3rem Oswald, sans-serif;
+}
+
+.aluno-cabecalho nav > a, .aluno-sair button {
+    display: inline-block;
+    padding: 8px 10px;
+    color: var(--branco);
+    font: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.aluno-sair button {
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.portal-aluno {
+    padding: clamp(24px, 6vw, 72px) 16px;
+    background: radial-gradient(ellipse at center top, #350d12, var(--preto) 64%);
+    color: var(--branco);
+    font: 400 1rem/1.55 system-ui, sans-serif;
+}
+
+.aluno-cartao {
+    width: min(100%, 44rem);
+    margin-inline: auto;
+    padding: clamp(20px, 5vw, 42px);
+    border: 1px solid #454549;
+    border-radius: 18px;
+    background: var(--grafite);
+    box-shadow: 0 18px 54px #0005;
+    overflow-wrap: anywhere;
+}
+
+.aluno-etiqueta {
+    color: #ffa4a1;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.portal-aluno h1 {
+    margin: 2px 0 12px;
+    font: 700 clamp(1.8rem, 6vw, 2.6rem)/1.16 Oswald, sans-serif;
+}
+
+.aluno-intro, .aluno-auxiliar, .aluno-responsavel p {
+    color: #d7d7da;
+}
+
+.aluno-formulario, .aluno-auxiliar, .aluno-identidade {
+    margin-top: 22px;
+}
+
+.aluno-campos, .aluno-identidade {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.aluno-campo {
+    min-width: 0;
+}
+
+.aluno-campo-largo {
+    grid-column: 1 / -1;
+}
+
+.aluno-campo label, .aluno-identidade dt {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 650;
+}
+
+.aluno-campo input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 8px 11px;
+    color: #141416;
+    background: #fafafa;
+    border: 1px solid #a0a0a5;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.aluno-responsavel {
+    min-width: 0;
+    margin: 20px 0;
+    padding: 15px;
+    border: 1px solid #626267;
+    border-radius: 10px;
+}
+
+.aluno-responsavel legend {
+    padding-inline: 6px;
+    font-weight: 700;
+}
+
+.aluno-responsavel p {
+    margin-bottom: 14px;
+    font-size: 0.9rem;
+}
+
+.aluno-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin-top: 16px;
+    cursor: pointer;
+}
+
+.aluno-check input {
+    flex-shrink: 0;
+    width: 1.1rem;
+    height: 1.1rem;
+    margin-top: 0.24rem;
+    accent-color: #b81822;
+}
+
+.aluno-identidade dd {
+    margin: 0;
+    color: #d7d7da;
+}
+
+.aluno-mensagem {
+    margin: 14px 0;
+    padding: 10px 14px;
+    border-left: 3px solid #b7bcc1;
+    border-radius: 5px;
+    background: #2e3033;
+}
+
+.aluno-mensagem-erro {
+    border-color: #ff9a97;
+    color: #fff0ee;
+    background: #432224;
+}
+
+.aluno-botao {
+    display: inline-block;
+    margin-top: 16px;
+    min-height: 44px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: #b81822;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.aluno-botao:hover {
+    background: #940f17;
+}
+
+.aluno-auxiliar a {
+    color: #ffd0cd;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.portal-aluno :focus-visible, .aluno-cabecalho :focus-visible {
+    outline: 3px solid #ffb6b2;
+    outline-offset: 3px;
+}
+
+.aluno-rodape {
+    padding: 16px;
+    text-align: center;
+}
+
+@media (max-width: 520px) {
+    .aluno-campos, .aluno-identidade {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .aluno-cabecalho nav > a, .aluno-sair button {
+        padding-inline: 3px;
+    }
+}

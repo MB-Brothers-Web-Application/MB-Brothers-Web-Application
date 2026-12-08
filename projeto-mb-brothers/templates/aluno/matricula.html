@@ -1,0 +1,19 @@
+{% extends "aluno/base.html" %}
+
+{% block titulo %}Solicitar matrícula | MB Brothers{% endblock %}
+{% block titulo_aluno %}Solicitar matrícula{% endblock %}
+{% block links_aluno %}
+<a href="{{ url_for('perfil') }}">Meu cadastro</a>
+<form class="aluno-sair" method="post" action="{{ url_for('logout') }}">
+    {% if csrf_token is defined %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+    <button type="submit">Sair</button>
+</form>
+{% endblock %}
+
+{% block conteudo_aluno %}
+<p class="aluno-intro">Fala com a secretaria pelo WhatsApp pra receber orientação sobre a inscrição na turma que tu quer.</p>
+<p class="aluno-mensagem">Abrir a conversa não conclui a matrícula. Ela só fica confirmada depois do atendimento da secretaria.</p>
+<a class="aluno-botao" href="{{ whatsapp_url }}" target="_blank" rel="noopener noreferrer">Continuar no WhatsApp</a>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "aluno/base.html" %}
+{% set dados = dados or {} %}
+
+{% block titulo %}Meu cadastro | MB Brothers{% endblock %}
+{% block titulo_aluno %}Meu cadastro{% endblock %}
+{% block links_aluno %}
+<a href="{{ url_for('matricula') }}">Matrícula</a>
+<form class="aluno-sair" method="post" action="{{ url_for('logout') }}">
+    {% if csrf_token is defined %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+    <button type="submit">Sair</button>
+</form>
+{% endblock %}
+
+{% block conteudo_aluno %}
+<p class="aluno-intro">Confere os teus dados. Se mudou de telefone ou e-mail, atualiza por aqui.</p>
+<dl class="aluno-identidade">
+    <div>
+        <dt>Nome</dt>
+        <dd>{{ dados.get('nome') or 'Não informado' }}</dd>
+    </div>
+    {% if dados.get('nascimento') %}
+    <div>
+        <dt>Data de nascimento</dt>
+        <dd><time datetime="{{ dados.get('nascimento') }}">{{ dados.get('nascimento').split('-') | reverse | join('/') }}</time></dd>
+    </div>
+    {% endif %}
+</dl>
+<form class="aluno-formulario" method="post">
+    {% if csrf_token is defined %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+    <div class="aluno-campos">
+        <div class="aluno-campo">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" value="{{ dados.get('telefone', '') }}" autocomplete="tel" maxlength="25" required>
+        </div>
+        <div class="aluno-campo">
+            <label for="email">E-mail de acesso</label>
+            <input id="email" name="email" type="email" value="{{ dados.get('email', '') }}" autocomplete="email" maxlength="254" required>
+        </div>
+    </div>
+    <button class="aluno-botao" type="submit">Salvar alterações</button>
+</form>
+<p class="aluno-auxiliar"><a href="{{ url_for('matricula') }}">Quero solicitar matrícula</a></p>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/aluno.css') }}">
+{% endblock %}
+
+{% block barra_navegacao %}
+<div class="aluno-cabecalho">
+    <a class="aluno-marca" href="{{ url_for('home') }}">
+        <img src="{{ url_for('static', filename='img/Logo-MB-Vetor.svg') }}" alt="" width="42" height="42">
+        <span>MB Brothers</span>
+    </a>
+    <nav aria-label="Área do aluno">
+        <a href="{{ url_for('home') }}">Início</a>
+        {% block links_aluno %}{% endblock %}
+    </nav>
+</div>
+{% endblock %}
+
+{% block conteudo %}
+<section class="portal-aluno" aria-labelledby="titulo-aluno">
+    <div class="aluno-cartao">
+        <p class="aluno-etiqueta">Área do aluno</p>
+        <h1 id="titulo-aluno">{% block titulo_aluno %}{% endblock %}</h1>
+        {% if erro %}
+        <p class="aluno-mensagem aluno-mensagem-erro" role="alert">{{ erro }}</p>
+        {% endif %}
+        {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+        {% if categoria in ('error', 'erro', 'danger') %}
+        <p class="aluno-mensagem aluno-mensagem-erro" role="alert">{{ mensagem }}</p>
+        {% else %}
+        <p class="aluno-mensagem" role="status">{{ mensagem }}</p>
+        {% endif %}
+        {% endfor %}
+        {% block conteudo_aluno %}{% endblock %}
+    </div>
+</section>
+{% endblock %}
+
+{% block rodape %}
+<p class="aluno-rodape">MB Brothers · Área do aluno</p>
+{% endblock %}
