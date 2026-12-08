@@ -1,6 +1,6 @@
 from flask import redirect, render_template, request, url_for
 from app import app
-from catalogo import MODALIDADES, consultar_turmas, ler_csv
+from catalogo import DESCRICOES, MODALIDADES, consultar_turmas, ler_csv
 
 @app.route("/")
 def home():
@@ -9,25 +9,22 @@ def home():
 @app.route("/turmas")
 def turmas():
     modalidade = request.args.get("modalidade", "").strip().lower()
-    modalidade_invalida = bool(modalidade and modalidade not in MODALIDADES)
-    erro_turmas = False
-    turmas_disponiveis = []
+    grupos = {}
+    aviso = ""
 
-    if not modalidade_invalida:
+    if modalidade and modalidade not in MODALIDADES:
+        aviso = "Escolha uma modalidade disponível no filtro."
+    else:
         try:
-            turmas_disponiveis = consultar_turmas(modalidade)
+            grupos = consultar_turmas(modalidade)
+            if not grupos:
+                aviso = "Não há turmas ativas para esta seleção."
         except OSError:
             app.logger.exception("Não foi possível ler turmas.csv")
-            erro_turmas = True
+            aviso = "Não foi possível carregar as turmas agora. Tente novamente em instantes."
 
-    return render_template(
-        "turmas.html",
-        modalidades=MODALIDADES,
-        modalidade_selecionada=modalidade,
-        modalidade_invalida=modalidade_invalida,
-        erro_turmas=erro_turmas,
-        turmas=turmas_disponiveis,
-    )
+    return render_template("turmas.html", grupos=grupos, modalidades=MODALIDADES,
+                           descricoes=DESCRICOES, modalidade_selecionada=modalidade, aviso=aviso)
 
 @app.route("/servicos")
 def servicos():

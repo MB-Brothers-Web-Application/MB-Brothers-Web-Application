@@ -23,8 +23,7 @@
     </a>
     <ul class="items" id="menu">
         <li><a href="{{ url_for('home') }}">Início</a></li>
-        <li><a href="#filtro-turmas">Filtrar modalidades</a></li>
-        {% if turmas %}<li><a href="#tabela-horarios">Horários</a></li>{% endif %}
+        <li><a href="#tabela-horarios">Horários</a></li>
     </ul>
 </nav>
 
@@ -53,43 +52,48 @@
         {% if modalidade_selecionada %}<a href="{{ url_for('turmas') }}">Limpar filtro</a>{% endif %}
     </form>
 </section>
-{% if modalidade_invalida %}
-<p class="turmas-aviso" role="status">Escolha uma modalidade disponível no filtro.</p>
-{% elif erro_turmas %}
-<p class="turmas-aviso" role="status">Não foi possível carregar as turmas agora. Tente novamente em instantes.</p>
-{% elif not turmas %}
-<p class="turmas-aviso" role="status">Não há turmas ativas para esta seleção.</p>
-{% else %}
+{% if grupos %}
 <section id="turmas" aria-label="Turmas disponíveis">
-    {% for turma in turmas %}
+    {% for codigo, turmas in grupos.items() %}
     <article class="modalidade turma-card">
-        <h2>{{ turma.nome }}</h2>
-        <p>{{ turma.modalidade_nome }}</p>
-        <dl class="horarios">
-            <dt>Dias</dt><dd>{{ turma.dias }}</dd>
-            <dt>Horário</dt><dd>{{ turma.horario }}</dd>
-            <dt>Instrutor</dt><dd>{{ turma.instrutor or 'A confirmar' }}</dd>
-            <dt>Faixa etária ou nível</dt><dd>{{ turma.nivel or 'A confirmar' }}</dd>
-        </dl>
+        <h2>{{ modalidades[codigo] }}</h2>
+        <p>{{ descricoes[codigo] }}</p>
+        {% for turma in turmas %}
+        <div class="horarios">
+            {% if turma.nome != modalidades[codigo] %}<h3>{{ turma.nome }}</h3>{% endif %}
+            <dl>
+                <dt>Dias</dt><dd>{{ turma.dias }}</dd>
+                <dt>Horário</dt><dd>{{ turma.horario }}</dd>
+                <dt>Instrutor</dt><dd>{{ turma.instrutor or 'A confirmar' }}</dd>
+                <dt>Faixa etária ou nível</dt><dd>{{ turma.nivel or 'A confirmar' }}</dd>
+            </dl>
+        </div>
+        {% endfor %}
     </article>
     {% endfor %}
 </section>
+{% endif %}
 <section id="tabela-horarios">
     <h2>TABELA DE HORÁRIOS</h2>
+    {% if aviso %}
+    <p class="turmas-aviso" role="status">{{ aviso }}</p>
+    {% else %}
     <div class="tabela-scroll" tabindex="0" aria-label="Tabela de horários das turmas">
         <table>
             <thead>
                 <tr><th scope="col">Turma</th><th scope="col">Dias</th><th scope="col">Horário</th></tr>
             </thead>
             <tbody>
+                {% for turmas in grupos.values() %}
                 {% for turma in turmas %}
                 <tr><td>{{ turma.nome }}</td><td>{{ turma.dias }}</td><td>{{ turma.horario }}</td></tr>
+                {% endfor %}
                 {% endfor %}
             </tbody>
         </table>
     </div>
+    {% endif %}
 </section>
-{% endif %}
 <section class="chamada">
     <h2>PRONTO PARA COMEÇAR?</h2>
     <p>Escolha sua modalidade e venha fazer parte da família MB Brothers!</p>
@@ -115,7 +119,7 @@
     <div class="links-rodape">
         <ul>
             <li><a href="#introducao">Início</a></li>
-            {% if turmas %}<li><a href="#tabela-horarios">Horários</a></li>{% endif %}
+            <li><a href="#tabela-horarios">Horários</a></li>
             <li id="contato"><a href="https://wa.me/5583982151111" target="_blank"><i class="fa-brands fa-whatsapp"></i>
                     Contato</a></li>
             <li><a href="https://www.instagram.com/mbbrothers__/" target="_blank"><i class="fa-brands fa-instagram"></i>
