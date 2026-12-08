@@ -2,22 +2,26 @@
 
 {% block titulo %}{{ titulo|default('Painel administrativo') }} | MB Brothers{% endblock %}
 
-{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">{% endblock %}
+{% block estilos %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/painel-admin.css') }}">
+{% endblock %}
 
 {% block barra_navegacao %}
 <div class="portal-cabecalho">
-    <a href="/admin" class="portal-marca">
-        <span class="portal-sigla">MB</span> <span>Brothers</span>
+    <a href="{{ url_for('admin.painel') }}" class="portal-marca">
+        <img src="{{ url_for('static', filename='img/Logo-MB-Vetor.svg') }}" width="38" height="38" alt="">
+        <span><strong>MB</strong> Brothers</span>
     </a>
-    <div class="portal-nav" role="navigation" aria-label="Painel administrativo">
-        <a href="/admin">Painel</a>
-        <a href="/admin/alunos">Alunos</a>
-        <a href="/admin/turmas">Turmas</a>
-        <form method="post" action="/logout">
+    <nav class="portal-nav" aria-label="Painel administrativo">
+        <a href="{{ url_for('admin.painel') }}"{% if request.endpoint == 'admin.painel' %} aria-current="page"{% endif %}>Painel</a>
+        <a href="{{ url_for('admin.alunos') }}"{% if request.endpoint == 'admin.alunos' %} aria-current="page"{% endif %}>Alunos</a>
+        <a href="{{ url_for('admin.turmas') }}"{% if request.endpoint == 'admin.turmas' %} aria-current="page"{% endif %}>Turmas</a>
+        <form method="post" action="{{ url_for('logout') }}">
             {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
             <button type="submit" class="portal-botao portal-botao-secundario">Sair</button>
         </form>
-    </div>
+    </nav>
 </div>
 {% endblock %}
 

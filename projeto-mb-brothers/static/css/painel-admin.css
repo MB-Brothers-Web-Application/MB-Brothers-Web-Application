@@ -1,0 +1,148 @@
+/* Identidade do painel, sem alterar a página de login. */
+body:has(.portal-admin) {
+    --painel-vermelho: #b81822;
+    --painel-vermelho-hover: #930f18;
+    --painel-cinza: #565658;
+    color: var(--preto);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+body:has(.portal-admin) > main {
+    flex: 1;
+}
+
+body:has(.portal-admin) > header {
+    background: var(--preto);
+    border-bottom: 4px solid var(--vermelho);
+}
+
+.portal-cabecalho {
+    font-family: var(--fonte-texto);
+}
+
+.portal-cabecalho .portal-marca,
+.portal-cabecalho .portal-nav > a {
+    color: var(--branco);
+    font-family: inherit;
+    font-weight: 700;
+}
+
+.portal-marca img {
+    filter: invert(1);
+}
+
+.portal-marca strong {
+    color: #ff5b55;
+}
+
+.portal-nav {
+    gap: .35rem .5rem;
+    padding: 0;
+}
+
+.portal-nav > a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .4rem .65rem;
+    border-radius: .42rem;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+.portal-nav > a:hover {
+    background: var(--grafite-claro);
+}
+
+.portal-nav > a[aria-current="page"] {
+    background: var(--painel-vermelho);
+}
+
+.portal-nav .portal-botao-secundario {
+    background: transparent;
+    color: var(--branco);
+    border-color: #777;
+}
+
+.portal-nav .portal-botao-secundario:hover {
+    background: var(--grafite-claro);
+}
+
+.portal-cabecalho :focus-visible {
+    outline-color: #ff8b86;
+}
+
+.portal-admin h1,
+.portal-admin h2,
+.portal-admin .portal-form label,
+.portal-admin .portal-filtro label,
+.portal-admin .portal-tabela td {
+    color: var(--preto);
+}
+
+.portal-admin .portal-etiqueta,
+.portal-admin .portal-atalho-acao,
+.portal-admin .portal-link {
+    color: var(--painel-vermelho-hover);
+}
+
+.portal-admin .portal-intro,
+.portal-admin .portal-atalho p,
+.portal-admin .portal-vazio,
+.portal-admin .portal-nota {
+    color: var(--painel-cinza);
+}
+
+.portal-admin .portal-atalho {
+    border-top: 4px solid var(--vermelho);
+    box-shadow: 0 .5rem 1.4rem #0a0a0a12;
+}
+
+.portal-admin .portal-atalho:hover {
+    border-color: var(--painel-vermelho);
+    background: #fff8f7;
+}
+
+.portal-admin .portal-tabela th {
+    background: var(--grafite);
+    color: var(--branco);
+}
+
+.portal-admin .portal-botao {
+    background: var(--painel-vermelho);
+}
+
+.portal-admin .portal-botao:hover {
+    background: var(--painel-vermelho-hover);
+}
+
+.portal-admin .portal-botao-secundario {
+    background: #fff;
+    border-color: #777;
+    color: var(--preto);
+}
+
+.portal-admin .portal-botao-secundario:hover {
+    background: #f3f3f3;
+}
+
+.portal-admin .portal-botao-perigo {
+    background: var(--vermelho-escuro);
+}
+
+.portal-admin :focus-visible {
+    outline-color: var(--painel-vermelho);
+}
+
+body:has(.portal-admin) > footer {
+    background: var(--preto);
+    border-top: 2px solid var(--vermelho);
+    color: var(--branco);
+}
+
+body:has(.portal-admin) > footer::after {
+    content: none;
+}
