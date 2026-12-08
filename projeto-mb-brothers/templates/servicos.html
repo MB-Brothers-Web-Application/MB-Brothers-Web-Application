@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block titulo %}MB Brothers - Serviços{% endblock %}
+{% block titulo %}MB Brothers - Planos e serviços{% endblock %}
 
 {% block barra_navegacao %}
 
@@ -22,6 +22,7 @@
         <span></span>
     </a>
     <ul class="items" id="menu">
+        <li><a href="#planos">Planos</a></li>
         <li><a href="#fisioterapia">Fisioterapia</a></li>
         <li><a href="#nutricionista">Nutricionista</a></li>
         <li><a href="#condicionamento">Condicionamento Físico</a></li>
@@ -33,12 +34,31 @@
 {% block conteudo %}
 
 <section id="introducao">
-    <h1>NOSSOS SERVIÇOS</h1>
+    <h1>PLANOS E SERVIÇOS</h1>
     <p>
         Cuide do seu corpo dentro e fora do tatame. Na MB Brothers,
         você conta com acompanhamento para treinar melhor, se
         recuperar bem e alcançar seus objetivos.
     </p>
+</section>
+<section id="planos" class="planos-divulgacao">
+    <h2>PLANOS</h2>
+    {% if erro_planos %}
+        <p>Não foi possível carregar os planos agora.</p>
+    {% elif planos %}
+        <ul class="planos-lista">
+            {% for plano in planos %}
+            <li>
+                <h3>{{ plano.nome }}</h3>
+                {% if plano.descricao %}<p>{{ plano.descricao }}</p>{% endif %}
+                {% if plano.valor %}<p>{{ plano.valor }}</p>{% endif %}
+            </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Os planos ainda não foram divulgados no site.</p>
+    {% endif %}
+    <p><a href="https://wa.me/5583982151111">Consulte opções e valores pelo WhatsApp</a></p>
 </section>
 <section class="servicos-detalhes" aria-label="Serviços da academia">
     <div id="fisioterapia" class="modalidade">
@@ -78,9 +98,8 @@
         </div>
     </div>
     <div id="condicionamento" class="modalidade">
-        <h2>CONDICIONAMENTO FÍSICO</h2>
-        <p>Treinos para desenvolver força, resistência e agilidade, indicados tanto para atletas quanto para
-            quem está começando a se exercitar.</p>
+        <h2>AVALIAÇÃO E CONDICIONAMENTO FÍSICO</h2>
+        <p>A avaliação física ajuda a conhecer seu ponto de partida e a orientar o treino de força, resistência e agilidade.</p>
         <div>
             <h3>Benefícios</h3>
             <ul>
