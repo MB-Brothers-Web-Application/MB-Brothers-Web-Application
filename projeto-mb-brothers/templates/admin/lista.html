@@ -1,0 +1,46 @@
+{% extends "admin/base.html" %}
+
+{% block painel %}
+<div class="portal-acoes">
+    {% if modalidades %}
+    <form method="get" class="portal-filtro">
+        <label for="modalidade">Modalidade</label>
+        <select id="modalidade" name="modalidade">
+            <option value="">Todas</option>
+            {% for valor, nome in modalidades.items() %}
+            <option value="{{ valor }}"{% if valor|string == modalidade_selecionada|string %} selected{% endif %}>{{ nome }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="portal-botao portal-botao-secundario">Filtrar</button>
+        {% if modalidade_selecionada %}<a class="portal-link" href="{{ request.path }}">Limpar filtro</a>{% endif %}
+    </form>
+    {% endif %}
+    {% if novo_url %}<a class="portal-botao" href="{{ novo_url }}">Cadastrar</a>{% endif %}
+</div>
+
+{% if itens %}
+<div class="portal-tabela" tabindex="0" role="region" aria-label="Resultados: {{ titulo }}">
+    <table>
+        <thead>
+            <tr>
+                {% for coluna in colunas %}<th scope="col">{{ coluna }}</th>{% endfor %}
+                <th scope="col">Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in itens %}
+            <tr>
+                {% for celula in item.celulas %}<td>{{ celula if celula is not none and celula != '' else '—' }}</td>{% endfor %}
+                <td class="portal-acoes-linha">
+                    {% if item.editar_url %}<a class="portal-link" href="{{ item.editar_url }}">Editar</a>{% endif %}
+                    {% if item.excluir_url %}<a class="portal-link portal-link-perigo" href="{{ item.excluir_url }}">{{ rotulo_excluir|default('Excluir', true) }}</a>{% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<p class="portal-cartao portal-vazio">{% if vazio %}{{ vazio }}{% elif modalidade_selecionada %}Nenhum cadastro encontrado nesta modalidade.{% else %}Ainda não há cadastros nesta lista.{% endif %}</p>
+{% endif %}
+{% endblock %}

@@ -34,8 +34,10 @@ DESCRICOES = {
 
 
 def consultar_turmas(filtro):
+    from dados import ler_turmas
+
     grupos = {}
-    for turma in ler_csv("turmas.csv"):
+    for turma in ler_turmas():
         ativa = (turma.get("ativa") or "").strip().lower()
         codigo = (turma.get("modalidade") or "").strip()
         nome = (turma.get("nome") or "").strip()

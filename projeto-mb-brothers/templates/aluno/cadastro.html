@@ -1,0 +1,63 @@
+{% extends "aluno/base.html" %}
+{% set dados = dados or {} %}
+
+{% block titulo %}Crie seu cadastro | MB Brothers{% endblock %}
+{% block titulo_aluno %}Crie seu cadastro{% endblock %}
+{% block links_aluno %}
+<a href="{{ url_for('login') }}">Entrar</a>
+{% endblock %}
+
+{% block conteudo_aluno %}
+<p class="aluno-intro">Crie sua conta pra acessar a área do aluno. O cadastro não confirma matrícula em nenhuma turma.</p>
+<form class="aluno-formulario" method="post">
+    {% if csrf_token is defined %}
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    {% endif %}
+    <div class="aluno-campos">
+        <div class="aluno-campo aluno-campo-largo">
+            <label for="nome">Nome completo</label>
+            <input id="nome" name="nome" value="{{ dados.get('nome', '') }}" autocomplete="name" maxlength="120" required>
+        </div>
+        <div class="aluno-campo">
+            <label for="nascimento">Data de nascimento</label>
+            <input id="nascimento" name="nascimento" type="date" value="{{ dados.get('nascimento', '') }}" autocomplete="bday" required>
+        </div>
+        <div class="aluno-campo">
+            <label for="telefone">Telefone</label>
+            <input id="telefone" name="telefone" type="tel" value="{{ dados.get('telefone', '') }}" autocomplete="tel" maxlength="25" required>
+        </div>
+        <div class="aluno-campo">
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" value="{{ dados.get('email', '') }}" autocomplete="email" maxlength="254" required>
+        </div>
+        <div class="aluno-campo">
+            <label for="senha">Senha</label>
+            <input id="senha" name="senha" type="password" autocomplete="new-password" required>
+        </div>
+    </div>
+    <fieldset class="aluno-responsavel" aria-describedby="orientacao-responsavel">
+        <legend>Responsável legal</legend>
+        <p id="orientacao-responsavel">Obrigatório apenas pra menores de 18 anos. Se for o teu caso, preenche os dados abaixo junto com teu responsável.</p>
+        <div class="aluno-campos">
+            <div class="aluno-campo aluno-campo-largo">
+                <label for="responsavel_nome">Nome do responsável</label>
+                <input id="responsavel_nome" name="responsavel_nome" value="{{ dados.get('responsavel_nome', '') }}" maxlength="120">
+            </div>
+            <div class="aluno-campo">
+                <label for="responsavel_telefone">Telefone do responsável</label>
+                <input id="responsavel_telefone" name="responsavel_telefone" type="tel" value="{{ dados.get('responsavel_telefone', '') }}" maxlength="25">
+            </div>
+            <div class="aluno-campo">
+                <label for="responsavel_vinculo">Vínculo com o aluno</label>
+                <input id="responsavel_vinculo" name="responsavel_vinculo" value="{{ dados.get('responsavel_vinculo', '') }}" maxlength="80" placeholder="Ex.: mãe, pai, tutor legal">
+            </div>
+        </div>
+        <label class="aluno-check" for="responsavel_autorizacao">
+            <input id="responsavel_autorizacao" name="responsavel_autorizacao" type="checkbox" value="sim" {% if dados.get('responsavel_autorizacao') %}checked{% endif %}>
+            Confirmo que o responsável legal autorizou este cadastro.
+        </label>
+    </fieldset>
+    <button class="aluno-botao" type="submit">Criar cadastro</button>
+</form>
+<p class="aluno-auxiliar">Já tem conta? <a href="{{ url_for('login') }}">Entrar na área do aluno</a>.</p>
+{% endblock %}

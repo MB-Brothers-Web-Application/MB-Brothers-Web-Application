@@ -1,65 +1,45 @@
 {% extends "base.html" %}
 
-<title>{% block titulo %}MB Brothers - Login{% endblock %}</title>
+{% block titulo %}Acesso | MB Brothers{% endblock %}
+
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">{% endblock %}
 
 {% block barra_navegacao %}
-
-<div id="logo">
-    <a href="#hero">
-        <img src="static/img/Logo-MB-Vetor.svg" alt="Logo da MB Brothers">
-        <span class="mb">MB</span><span class="brothers">Brothers</span>
+<div class="portal-cabecalho">
+    <a href="{{ url_for('home') }}" class="portal-marca">
+        <span class="portal-sigla">MB</span> <span>Brothers</span>
     </a>
+    <a class="portal-link" href="{{ url_for('home') }}">Voltar ao site</a>
 </div>
-
 {% endblock %}
 
 {% block conteudo %}
-
-<section id="introducao">
-        <h1>ÁREA DO ADMINISTRADOR</h1>
-        <p>Entre com seu e-mail e senha para acessar o painel.</p>
-    </section>
-
-    <section id="login">
-        <form action="/login" method="post">
-            <div class="campo">
+<section class="portal portal-login" aria-labelledby="titulo-login">
+    <div class="portal-boas-vindas">
+        <p class="portal-etiqueta">MB Brothers</p>
+        <h1 id="titulo-login">Área de acesso</h1>
+        <p>Entre pra acessar seu cadastro de aluno ou o painel da equipe.</p>
+    </div>
+    <div class="portal-cartao">
+        <h2>Entrar</h2>
+        {% include "admin/mensagens.html" %}
+        <form method="post" action="/login" class="portal-form">
+            {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
+            <div>
                 <label for="email">E-mail</label>
-                <input type="email" id="email" name="email" autocomplete="username" required>
+                <input id="email" type="email" name="email" value="{{ email|default('', true) }}" autocomplete="username" placeholder="nome@exemplo.com" required>
             </div>
-
-            <div class="campo">
+            <div>
                 <label for="senha">Senha</label>
-                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+                <input id="senha" type="password" name="senha" autocomplete="current-password" required>
             </div>
-
-            <button type="submit">ENTRAR</button>
+            <button class="portal-botao" type="submit">Entrar</button>
         </form>
-    </section>
-
+        <p class="portal-nota">Ainda não tem conta de aluno? <a class="portal-link" href="/cadastro">Cadastre-se</a>.</p>
+    </div>
+</section>
 {% endblock %}
 
 {% block rodape %}
-
-<div class="rodape-fundo">
-    <img src="{{ url_for('static', filename='img/rodape1.jpg.jpg') }}" alt="">
-    <img src="{{ url_for('static', filename='img/rodape2.jpg.jpg') }}" alt="">
-    <img src="{{ url_for('static', filename='img/rodape3.jpg.jpg') }}" alt="">
-    <img src="{{ url_for('static', filename='img/rodape4.jpg.jpg') }}" alt="">
-    <img src="{{ url_for('static', filename='img/rodape5.jpg.jpg') }}" alt="">
-</div>
-
-<div class="rodape-conteudo">
-    <div class="copyright">
-        <p>&copy; 2026 MB Brothers. Todos os direitos reservados.</p>
-    </div>
-    <div class="links-rodape">
-        <ul>
-            <li id="contato"><a href="https://wa.me/5583982151111" target="_blank"><i class="fa-brands fa-whatsapp"></i>
-                    Contato</a></li>
-            <li><a href="https://www.instagram.com/mbbrothers__/" target="_blank"><i class="fa-brands fa-instagram"></i>
-                    Instagram</a></li>
-        </ul>
-    </div>
-</div>
-
+<p class="portal-rodape">MB Brothers</p>
 {% endblock %}
