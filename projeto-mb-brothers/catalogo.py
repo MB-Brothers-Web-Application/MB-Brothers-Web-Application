@@ -26,10 +26,10 @@ def consultar_turmas(modalidade):
     """Filtra registros ativos; alterações no CSV aparecem na próxima consulta."""
     turmas = []
     for turma in ler_csv("turmas.csv"):
-        if turma.get("ativa", "").strip().lower() != "sim":
+        if (turma.get("ativa") or "").strip().lower() != "sim":
             continue
-        codigo = turma.get("modalidade", "").strip()
-        if codigo not in MODALIDADES or not turma.get("nome", "").strip():
+        codigo = (turma.get("modalidade") or "").strip()
+        if codigo not in MODALIDADES or not (turma.get("nome") or "").strip():
             continue
         if modalidade and codigo != modalidade:
             continue

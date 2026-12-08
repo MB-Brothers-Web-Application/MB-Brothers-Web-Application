@@ -38,7 +38,7 @@ def servicos():
 def planos():
     try:
         cadastrados = ler_csv("planos.csv")
-        planos_divulgados = [plano for plano in cadastrados if plano.get("nome", "").strip()]
+        planos_divulgados = [plano for plano in cadastrados if (plano.get("nome") or "").strip()]
         erro_planos = False
     except OSError:
         app.logger.exception("Não foi possível ler planos.csv")
