@@ -8,6 +8,7 @@
     --branco: #f5f5f5;
     --fonte-titulo: Impact, 'Oswald', sans-serif;
     --fonte-texto: 'Oswald', sans-serif;
+    --tamanho-texto-site: 1.0625rem;
 }  
 
 .hero {
@@ -467,7 +468,7 @@ nav .items.aberto {
 nav .items a {
     display: block;
     color: var(--branco);
-    font-size: 17px;
+    font-size: var(--tamanho-texto-site);
     font-weight: bold;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -573,6 +574,13 @@ nav:has(#menu:target) .fechar {
     nav .items a {
         padding: 5px 10px;
     }
+}
+
+/* A navegação compartilhada mantém a escala ao trocar de página. */
+header:has(.nav-site),
+footer:has(.rodape-conteudo) {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 /* A entrada da área de acesso acompanha o menu em cada tamanho de tela. */
@@ -1266,6 +1274,11 @@ nav .items .acesso-nav[aria-current="page"] {
     font-family: var(--fonte-titulo);
     font-size: 20px;
     padding: 20px;
+}
+
+.sobre h2,
+.localizacao h2 {
+    overflow-wrap: anywhere;
 }
 
 .localizacao-conteudo {
