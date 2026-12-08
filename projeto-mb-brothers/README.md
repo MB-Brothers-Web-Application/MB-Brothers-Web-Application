@@ -30,6 +30,9 @@ A aplicação abre em `http://127.0.0.1:5000`. As páginas públicas incluem
   alunos; cadastrar, listar, editar e desativar turmas; e filtrar listas por
   modalidade. Turmas desativadas continuam no painel e somem do site público.
 
+Os Blueprints ficam em `admin.py` (painel) e `perfil.py` (área do aluno).
+O login compartilhado e as páginas públicas ficam em `routes.py`.
+
 ### Contas e arquivos locais
 
 O Flask cria `data/privado/` ao iniciar. Os arquivos de alunos, usuários,
