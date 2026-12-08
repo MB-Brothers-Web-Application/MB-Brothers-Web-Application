@@ -96,31 +96,31 @@
                 <img src="{{ url_for('static', filename='img/rodape1.jpg.jpg') }}" alt="">
                 <p>Muay-Thai</p>
                 <p>Arte das Oito Armas</p>
-                <a href="{{ url_for('turmas') }}">Saiba mais</a>
+                <a href="{{ url_for('turmas', modalidade='muay-thai') }}">Saiba mais</a>
             </div>
             <div class="artes-marciais">
                 <img src="{{ url_for('static', filename='img/rodape2.jpg.jpg') }}" alt="">
                 <p>Jiu-Jitsu</p>
                 <p>A arte do Xadrez Humano</p>
-                <a href="{{ url_for('turmas') }}">Saiba mais</a>
+                <a href="{{ url_for('turmas', modalidade='jiu-jitsu') }}">Saiba mais</a>
             </div>
             <div class="artes-marciais">
                 <img src="{{ url_for('static', filename='img/rodape3.jpg.jpg') }}" alt="">
                 <p>Boxe</p>
                 <p>A Nobre Arte</p>
-                <a href="{{ url_for('turmas') }}">Saiba mais</a>
+                <a href="{{ url_for('turmas', modalidade='boxe') }}">Saiba mais</a>
             </div>
             <div class="artes-marciais">
                 <img src="{{ url_for('static', filename='img/rodape4.jpg.jpg') }}" alt="">
                 <p>Kick-Boxing</p>
                 <p>A Arte dos Quatro Membros</p>
-                <a href="{{ url_for('turmas') }}">Saiba mais</a>
+                <a href="{{ url_for('turmas', modalidade='kick-boxing') }}">Saiba mais</a>
             </div>
             <div class="artes-marciais">
                 <img src="{{ url_for('static', filename='img/rodape5.jpg.jpg') }}" alt="">
                 <p>MMA</p>
                 <p>O Xadrez Marcial Definitivo</p>
-                <a href="{{ url_for('turmas') }}">Saiba mais</a>
+                <a href="{{ url_for('turmas', modalidade='mma') }}">Saiba mais</a>
             </div>
         </div>
     </section>
@@ -132,19 +132,19 @@
                 <img src="https://media.istockphoto.com/id/1501185786/pt/foto/man-doing-physical-therapy-exercises-using-a-stretch-band.jpg?s=612x612&w=0&k=20&c=IFHw-6G_0DegRj7ZRVV6SHgIdA48s6iQqDCCNm-jQuo="
                     alt="">
                 <p>Fisioterapia</p>
-                <a href="{{ url_for('servicos', _anchor='fisioterapia') }}">Saiba mais</a>
+                <a href="{{ url_for('planos', _anchor='fisioterapia') }}">Saiba mais</a>
             </div>
             <div class="servicos-unitario">
                 <img src="https://static.wixstatic.com/media/8735a3_109e8a0219de4079a440a4609b02787f~mv2.jpeg/v1/fill/w_568,h_378,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/8735a3_109e8a0219de4079a440a4609b02787f~mv2.jpeg"
                     alt="">
                 <p>Nutricionista</p>
-                <a href="{{ url_for('servicos', _anchor='nutricionista') }}">Saiba mais</a>
+                <a href="{{ url_for('planos', _anchor='nutricionista') }}">Saiba mais</a>
             </div>
             <div class="servicos-unitario">
                 <img src="https://s2-ge.glbimg.com/g0TS55iphAjxhAdrKkJgIuOAU_w=/0x0:1254x836/984x0/smart/filters:strip_icc()/i.s3.glbimg.com/v1/AUTH_bc8228b6673f488aa253bbcb03c80ec5/internal_photos/bs/2020/O/L/5jfteAQWeS1s867sfDMw/exame-esteira-mascara.jpg"
                     alt="">
                 <p>Condicionamento Físico</p>
-                <a href="{{ url_for('servicos', _anchor='condicionamento') }}">Saiba mais</a>
+                <a href="{{ url_for('planos', _anchor='condicionamento') }}">Saiba mais</a>
             </div>
         </div>
     </section>

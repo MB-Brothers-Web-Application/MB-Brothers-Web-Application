@@ -1707,3 +1707,98 @@ html:has(.servicos-detalhes) {
         grid-column: auto;
     }
 }
+
+.planos-divulgacao {
+    max-width: 1080px;
+    padding: 30px clamp(16px, 4vw, 36px);
+    margin: 0 auto;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.planos-divulgacao h2 {
+    margin-bottom: 12px;
+}
+
+.planos-divulgacao a {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--branco);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-color: var(--vermelho);
+    text-underline-offset: 4px;
+}
+
+.planos-lista {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: 16px;
+    list-style: none;
+    padding: 0;
+}
+
+.planos-lista li {
+    min-width: 0;
+    padding: 18px;
+    background: var(--grafite);
+    border: 1px solid var(--grafite-claro);
+    border-radius: 10px;
+}
+
+html:has(#filtro-turmas) {
+    scroll-snap-type: none;
+}
+
+#filtro-turmas form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px 16px 0;
+}
+
+#filtro-turmas select,
+#filtro-turmas button {
+    padding: 8px 12px;
+    min-height: 44px;
+    border: 1px solid var(--grafite-claro);
+    border-radius: 6px;
+    background: var(--grafite);
+    color: var(--branco);
+    font: inherit;
+}
+
+#filtro-turmas button {
+    border-color: var(--vermelho);
+    cursor: pointer;
+}
+
+#filtro-turmas a {
+    color: var(--branco);
+    text-decoration: underline;
+}
+
+.turmas-aviso {
+    padding: 30px 16px;
+    text-align: center;
+}
+
+#turmas .turma-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.turma-card > .horarios:first-of-type {
+    flex-grow: 0;
+}
+
+.turma-card .horarios dt {
+    font-weight: bold;
+    color: var(--branco);
+}
+
+.turma-card .horarios dd:not(:last-child) {
+    margin-bottom: 6px;
+}

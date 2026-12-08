@@ -1,0 +1,12 @@
+id,nome,modalidade,dias,horario,instrutor,nivel,ativa
+1,Muay-thai,muay-thai,Terça e quinta,09h40 às 11h20,,,sim
+2,Muay-thai Kids,muay-thai,Segunda e quarta,08h00 às 09h40,,Kids,sim
+3,Jiu-jitsu,jiu-jitsu,"Segunda, quarta e sábado",08h00 às 09h40,,,sim
+4,Jiu-jitsu Kids,jiu-jitsu,Terça e quinta,08h00 às 09h40,,Kids,sim
+5,Boxe,boxe,Segunda e quarta,15h10 às 16h50,,,sim
+6,Boxe,boxe,Terça e quinta,13h30 às 15h10,,,sim
+7,Kick-boxing,kick-boxing,Segunda e quarta,13h30 às 15h10,,,sim
+8,Kick-boxing,kick-boxing,Terça e quinta,15h10 às 16h50,,,sim
+9,MMA,mma,Segunda a quinta,18h10 às 19h50,,,sim
+10,Sparring,sparring,Sexta,08h00 às 09h40,,,sim
+11,Sparring,sparring,Sexta,18h10 às 19h50,,,sim
