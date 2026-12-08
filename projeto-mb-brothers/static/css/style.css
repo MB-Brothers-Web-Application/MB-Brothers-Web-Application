@@ -602,7 +602,7 @@ nav:has(#menu:target) .fechar {
     margin-top: 40px;
     padding: 40px 20px;
     text-align: center;
-    align-items: center;
+    align-items: stretch;
     width: 100%;
     max-width: 1200px;
     margin: 0 auto;
@@ -646,6 +646,7 @@ nav:has(#menu:target) .fechar {
 /*Imagem dos serviços*/
 .servicos-unitario img {
     width: 100%;
+    aspect-ratio: 3 / 2;
     height: auto;
     border-radius: 10px;
     max-width: 300px;
@@ -740,7 +741,6 @@ nav:has(#menu:target) .fechar {
 
     .servicos-unitario img {
         width: 100%;
-        height: 220px;
         max-width: 250px;
     }
 
@@ -752,7 +752,7 @@ nav:has(#menu:target) .fechar {
 }
 
 /*========== TABLET (900px) ========== */
-@media (max-width: 900px) {
+@media (min-width: 601px) and (max-width: 900px) {
     .servicos {
         padding: 60px 20px;
     }
@@ -760,6 +760,12 @@ nav:has(#menu:target) .fechar {
     .servicos-lista {
         gap: 20px;
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .servicos-unitario:last-child {
+        grid-column: 1 / -1;
+        width: calc((100% - 20px) / 2);
+        justify-self: center;
     }
 
     .servicos-lista h2 {
@@ -1648,178 +1654,56 @@ nav a:focus-visible,
     }
 }
 
-/*CSS SERVIÇOS*/
-
-#fisioterapia,
-#nutricionista,
-#condicionamento {
-    display: inline-flex;
-    vertical-align: top;
-    width: 31%;
-    min-height: 450px;
-    box-sizing: border-box;
-
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-
-    padding: 30px 20px;
-    margin: 15px 1%;
-
-    background-color: var(--grafite);
-    border: 1px solid var(--vermelho);
-    border-radius: 10px;
-
-    text-align: center;
-    transition: all 0.3s ease;
+/* Página de serviços */
+html:has(.servicos-detalhes) {
+    scroll-snap-type: none;
 }
 
-#fisioterapia h2,
-#nutricionista h2,
-#condicionamento h2 {
-    font-family: var(--fonte-titulo);
-    color: var(--vermelho);
-    font-size: 28px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin: 0;
+.servicos-detalhes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(16px, 3vw, 27px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 36px);
 }
-/* DESCRIÇÕES */
 
-#fisioterapia p,
-#nutricionista p,
-#condicionamento p {
-    font-family: var(--fonte-texto);
-    color: var(--branco);
-    font-size: 16px;
-    line-height: 1.6;
+.servicos-detalhes .modalidade {
+    min-width: 0;
+    gap: 16px;
+    padding: clamp(18px, 3vw, 30px);
+    overflow-wrap: anywhere;
+}
+
+.servicos-detalhes .modalidade h2 {
+    font-size: clamp(23px, 3vw, 32px);
     margin: 0;
 }
 
-/* BENEFÍCIOS */
-
-#fisioterapia h3,
-#nutricionista h3,
-#condicionamento h3 {
-    font-family: var(--fonte-titulo);
-    color: var(--vermelho);
-    font-size: 21px;
-    margin-bottom: 10px;
+.servicos-detalhes .modalidade h3 {
+    margin-top: 0;
 }
 
-#fisioterapia ul,
-#nutricionista ul,
-#condicionamento ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
+.servicos-detalhes .horarios {
+    margin-top: 0;
 }
 
-#fisioterapia li,
-#nutricionista li,
-#condicionamento li {
-    color: var(--branco);
-    font-family: var(--fonte-texto);
-    font-size: 15px;
-    line-height: 1.8;
-}
-
-#fisioterapia .horarios,
-#nutricionista .horarios,
-#condicionamento .horarios {
-    width: 100%;
-    padding: 15px;
-    box-sizing: border-box;
-
-    background-color: var(--preto);
-    border: 1px solid var(--vermelho);
-    border-radius: 10px;
-}
-
-#fisioterapia .horarios p,
-#nutricionista .horarios p,
-#condicionamento .horarios p {
-    color: var(--branco);
-}
-
-@media (max-width: 600px) {
-
-    #fisioterapia,
-    #nutricionista,
-    #condicionamento {
-        display: flex;
-        flex-direction: column;
-        width: 90%;
-        min-height: auto;
-        margin: 20px auto;
-        padding: 25px 18px;
-        box-sizing: border-box;
+@media (min-width: 640px) and (max-width: 959px) {
+    .servicos-detalhes {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    #fisioterapia h2,
-    #nutricionista h2,
-    #condicionamento h2 {
-        font-size: 23px;
-    }
-
-    #fisioterapia p,
-    #nutricionista p,
-    #condicionamento p {
-        font-size: 15px;
-    }
-
-    #fisioterapia h3,
-    #nutricionista h3,
-    #condicionamento h3 {
-        font-size: 19px;
-    }
-
-    #fisioterapia li,
-    #nutricionista li,
-    #condicionamento li {
-        font-size: 14px;
+    .servicos-detalhes .modalidade:last-child {
+        grid-column: 1 / -1;
     }
 }
 
-@media (min-width: 601px) and (max-width: 900px) {
-
-    #fisioterapia,
-    #nutricionista,
-    #condicionamento {
-        display: inline-flex;
-        vertical-align: top;
-        width: 45%;
-        min-height: 420px;
-        margin: 15px 2%;
-        padding: 25px 15px;
-        box-sizing: border-box;
+@media (min-width: 960px) {
+    .servicos-detalhes {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    #fisioterapia h2,
-    #nutricionista h2,
-    #condicionamento h2 {
-        font-size: 24px;
-    }
-
-    #fisioterapia p,
-    #nutricionista p,
-    #condicionamento p {
-        font-size: 15px;
-    }
-}
-
-@media (min-width: 901px) {
-
-    #fisioterapia,
-    #nutricionista,
-    #condicionamento {
-        display: inline-flex;
-        vertical-align: top;
-        width: 30%;
-        min-height: 450px;
-        margin: 15px 1.4%;
-        padding: 30px 20px;
-        box-sizing: border-box;
+    .servicos-detalhes .modalidade:last-child {
+        grid-column: auto;
     }
 }
