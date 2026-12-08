@@ -1,0 +1,56 @@
+/* Cabeçalho e rodapé usam os estilos da página inicial. */
+.portal-login {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: 66vh;
+    background: radial-gradient(ellipse at center top, #350d12, var(--preto) 68%);
+    font: 400 1rem/1.55 "Segoe UI", "Helvetica Neue", system-ui, sans-serif;
+}
+
+.portal-login .portal-cartao {
+    width: min(100%, 28rem);
+    border-color: #ddd;
+    color: var(--preto);
+}
+
+.portal-login h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+}
+
+.portal-login .portal-intro,
+.portal-login .portal-nota,
+.portal-login .portal-form label,
+.acesso-cadastro .aluno-cartao,
+.acesso-cadastro .aluno-intro,
+.acesso-cadastro .aluno-auxiliar,
+.acesso-cadastro .aluno-responsavel p {
+    color: var(--preto);
+}
+
+.acesso-cadastro .aluno-cartao {
+    background: #fff;
+    border-color: #ddd;
+}
+
+.portal-login h1,
+.portal-login .portal-link,
+.acesso-cadastro .aluno-etiqueta,
+.acesso-cadastro .aluno-auxiliar a {
+    color: #a30e15;
+}
+
+.portal-login .portal-botao {
+    background: #b81822;
+}
+
+.portal-login .portal-botao:hover {
+    background: #940f17;
+}
+
+.portal-login :focus-visible,
+.acesso-cadastro :focus-visible {
+    outline-color: #a30e15;
+}

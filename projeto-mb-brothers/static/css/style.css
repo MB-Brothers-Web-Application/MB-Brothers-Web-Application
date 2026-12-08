@@ -575,6 +575,62 @@ nav:has(#menu:target) .fechar {
     }
 }
 
+/* A entrada da área de acesso acompanha o menu em cada tamanho de tela. */
+.acesso-icone {
+    display: none;
+}
+
+nav .items .acesso-nav[aria-current="page"] {
+    color: #ffaaa7;
+}
+
+@media (min-width: 768px) {
+    .nav-site .items {
+        align-items: center;
+    }
+
+    nav .items .acesso-nav {
+        display: grid;
+        min-width: 44px;
+        min-height: 44px;
+        place-items: center;
+    }
+
+    .acesso-icone {
+        display: block;
+    }
+
+    .acesso-texto {
+        display: none;
+    }
+}
+
+/* A barra não quebra em duas linhas nos tamanhos intermediários. */
+@media (min-width: 768px) and (max-width: 1050px) {
+    #logo:has(+ .nav-site) {
+        padding-inline: 4px;
+    }
+
+    #logo:has(+ .nav-site) img {
+        width: 48px;
+    }
+
+    #logo:has(+ .nav-site) a {
+        font-size: 21px;
+    }
+
+    .nav-site .items {
+        gap: 3px;
+        padding-inline: 0;
+    }
+
+    .nav-site .items a {
+        padding-inline: 4px;
+        font-size: 13px;
+        letter-spacing: .04em;
+    }
+}
+
 /*===========SERVIÇOS - MB BROTHERS==============*/
 .servicos {
     background-color: var(--preto);

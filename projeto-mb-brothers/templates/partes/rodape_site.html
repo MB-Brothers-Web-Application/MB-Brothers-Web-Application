@@ -1,0 +1,22 @@
+{% set inicio = '' if request.endpoint == 'home' else url_for('home') %}
+<div class="rodape-fundo">
+    <img src="{{ url_for('static', filename='img/rodape1.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape2.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape3.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape4.jpg.jpg') }}" alt="">
+    <img src="{{ url_for('static', filename='img/rodape5.jpg.jpg') }}" alt="">
+</div>
+
+<div class="rodape-conteudo">
+    <div class="copyright">
+        <p>&copy; 2026 MB Brothers. Todos os direitos reservados.</p>
+    </div>
+    <div class="links-rodape">
+        <ul>
+            <li><a href="{{ inicio }}#hero">Início</a></li>
+            <li><a href="{{ inicio }}#sobre">Sobre</a></li>
+            <li id="contato"><a href="https://wa.me/5583982151111" target="_blank"><i class="fa-brands fa-whatsapp"></i> Contato</a></li>
+            <li><a href="https://www.instagram.com/mbbrothers__/" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a></li>
+        </ul>
+    </div>
+</div>

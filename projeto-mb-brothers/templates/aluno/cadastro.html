@@ -3,9 +3,20 @@
 
 {% block titulo %}Crie seu cadastro | MB Brothers{% endblock %}
 {% block titulo_aluno %}Crie seu cadastro{% endblock %}
-{% block links_aluno %}
-<a href="{{ url_for('login') }}">Entrar</a>
+{% block estilos %}
+{{ super() }}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/acesso.css') }}">
 {% endblock %}
+
+{% block barra_navegacao %}
+{% include "partes/navegacao_site.html" %}
+{% endblock %}
+
+{% block rodape %}
+{% include "partes/rodape_site.html" %}
+{% endblock %}
+
+{% block classe_area_aluno %} acesso-cadastro{% endblock %}
 
 {% block conteudo_aluno %}
 <p class="aluno-intro">Crie sua conta pra acessar a área do aluno. O cadastro não confirma matrícula em nenhuma turma.</p>

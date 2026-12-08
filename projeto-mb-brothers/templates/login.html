@@ -2,26 +2,18 @@
 
 {% block titulo %}Acesso | MB Brothers{% endblock %}
 
-{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">{% endblock %}
+{% block estilos %}<link rel="stylesheet" href="{{ url_for('static', filename='css/painel.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/acesso.css') }}">{% endblock %}
 
 {% block barra_navegacao %}
-<div class="portal-cabecalho">
-    <a href="{{ url_for('home') }}" class="portal-marca">
-        <span class="portal-sigla">MB</span> <span>Brothers</span>
-    </a>
-    <a class="portal-link" href="{{ url_for('home') }}">Voltar ao site</a>
-</div>
+{% include "partes/navegacao_site.html" %}
 {% endblock %}
 
 {% block conteudo %}
 <section class="portal portal-login" aria-labelledby="titulo-login">
-    <div class="portal-boas-vindas">
-        <p class="portal-etiqueta">MB Brothers</p>
-        <h1 id="titulo-login">Área de acesso</h1>
-        <p>Entre pra acessar seu cadastro de aluno ou o painel da equipe.</p>
-    </div>
     <div class="portal-cartao">
-        <h2>Entrar</h2>
+        <h1 id="titulo-login">Área de acesso</h1>
+        <p class="portal-intro">Entre pra acessar seu cadastro de aluno ou o painel da equipe.</p>
         {% include "admin/mensagens.html" %}
         <form method="post" action="/login" class="portal-form">
             {% if csrf_token is defined %}<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">{% endif %}
@@ -41,5 +33,5 @@
 {% endblock %}
 
 {% block rodape %}
-<p class="portal-rodape">MB Brothers</p>
+{% include "partes/rodape_site.html" %}
 {% endblock %}
