@@ -15,5 +15,5 @@ A aplicação abre em `http://127.0.0.1:5000`. As páginas públicas incluem
 - **Turmas:** `data/turmas.csv` usa os horários já presentes no site. Só
   registros com `ativa=sim` aparecem e campos de instrutor e nível ainda
   sem confirmação são mostrados como “A confirmar”. O filtro usa GET,
-  por exemplo `/turmas?modalidade=boxe`.
-- **Testes:** `python -m unittest discover -s tests -v`.
+  por exemplo `/turmas?modalidade=boxe`. Cada modalidade aparece em um card,
+  que reúne os horários das turmas ativas.

@@ -1790,6 +1790,10 @@ html:has(#filtro-turmas) {
     overflow-wrap: anywhere;
 }
 
+.turma-card > .horarios:first-of-type {
+    flex-grow: 0;
+}
+
 .turma-card .horarios dt {
     font-weight: bold;
     color: var(--branco);
