@@ -1745,3 +1745,56 @@ html:has(.servicos-detalhes) {
     border: 1px solid var(--grafite-claro);
     border-radius: 10px;
 }
+
+html:has(#filtro-turmas) {
+    scroll-snap-type: none;
+}
+
+#filtro-turmas form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 25px 16px 0;
+}
+
+#filtro-turmas select,
+#filtro-turmas button {
+    padding: 8px 12px;
+    min-height: 44px;
+    border: 1px solid var(--grafite-claro);
+    border-radius: 6px;
+    background: var(--grafite);
+    color: var(--branco);
+    font: inherit;
+}
+
+#filtro-turmas button {
+    border-color: var(--vermelho);
+    cursor: pointer;
+}
+
+#filtro-turmas a {
+    color: var(--branco);
+    text-decoration: underline;
+}
+
+.turmas-aviso {
+    padding: 30px 16px;
+    text-align: center;
+}
+
+#turmas .turma-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.turma-card .horarios dt {
+    font-weight: bold;
+    color: var(--branco);
+}
+
+.turma-card .horarios dd:not(:last-child) {
+    margin-bottom: 6px;
+}
