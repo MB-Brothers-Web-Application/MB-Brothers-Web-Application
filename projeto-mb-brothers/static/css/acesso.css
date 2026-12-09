@@ -30,6 +30,14 @@
     color: var(--preto);
 }
 
+.acesso-cadastro {
+    font-size: var(--tamanho-texto-site);
+}
+
+.acesso-cadastro .aluno-responsavel p {
+    font-size: inherit;
+}
+
 .acesso-cadastro .aluno-cartao {
     background: #fff;
     border-color: #ddd;
