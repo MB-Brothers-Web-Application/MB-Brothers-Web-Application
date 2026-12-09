@@ -1,4 +1,3 @@
-/* Área de acesso e painel: mesmos componentes, fundo claro. */
 html:has(.portal) {
     scroll-snap-type: none;
     scroll-padding-top: 0;

@@ -1,4 +1,3 @@
-/* Área do aluno: usa a identidade pública e mantém os estilos locais. */
 html:has(.portal-aluno) {
     scroll-snap-type: none;
 }

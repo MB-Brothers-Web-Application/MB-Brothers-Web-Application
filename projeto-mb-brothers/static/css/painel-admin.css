@@ -1,4 +1,3 @@
-/* Identidade do painel, sem alterar a página de login. */
 body:has(.portal-admin) {
     --painel-vermelho: #b81822;
     --painel-vermelho-hover: #930f18;
